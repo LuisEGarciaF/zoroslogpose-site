@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZorosLogPose — The 1–60 Leveling Guide for WoW: Forever</title>
+<meta name="description" content="A fully generated 1–60 questing route for WoW: Forever. Both factions, every race and class, hardcore-safe. Free, forever.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c12; --bg2:#0f1320; --panel:#141a2a; --panel2:#1a2136;
+  --line:#26304a; --text:#e8ecf5; --muted:#9aa6c0;
+  --gold:#f2c14e; --gold2:#ffd97a; --blue:#5b9dff; --green:#5ad08f; --red:#e06c6c;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(242,193,78,.07), transparent 60%),
+    radial-gradient(900px 500px at -10% 30%, rgba(91,157,255,.06), transparent 60%),
+    radial-gradient(1000px 800px at 50% 110%, rgba(242,193,78,.05), transparent 60%),
+    var(--bg);}
+h1,h2,h3,.display{font-family:'Cinzel',serif}
+a{color:var(--gold);text-decoration:none}
+a:hover{color:var(--gold2)}
+code,pre{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,12,18,.82);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-weight:700;font-size:1.05rem;color:var(--text)}
+.brand .pin{width:14px;height:14px;background:var(--gold);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 12px rgba(242,193,78,.7)}
+.nav{display:flex;gap:22px;font-size:.92rem}
+.nav a{color:var(--muted);font-weight:500}
+.nav a:hover{color:var(--text)}
+@media(max-width:760px){.nav{display:none}}
+
+/* hero */
+.hero{padding:96px 0 64px;text-align:center;position:relative}
+.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(242,193,78,.35);padding:6px 14px;border-radius:999px;margin-bottom:26px;background:rgba(242,193,78,.06)}
+.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.12;margin-bottom:20px}
+.hero h1 .accent{background:linear-gradient(120deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.sub{max-width:640px;margin:0 auto 34px;color:var(--muted);font-size:1.12rem}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:10px;font-weight:600;font-size:.98rem;border:1px solid transparent;transition:.18s}
+.btn-gold{background:linear-gradient(120deg,#e9b83f,#f6d377);color:#241c05;box-shadow:0 6px 24px rgba(242,193,78,.28)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(242,193,78,.4);color:#241c05}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
+.meta-line{margin-top:30px;color:var(--muted);font-size:.86rem}
+.meta-line code{color:var(--gold);background:rgba(242,193,78,.08);padding:2px 8px;border-radius:6px}
+
+/* stats strip */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:40px auto 0;max-width:900px}
+.stat{background:var(--panel);padding:22px 14px;text-align:center}
+.stat b{display:block;font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold);font-weight:700}
+.stat span{font-size:.8rem;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:72px 0}
+.sec-head{text-align:center;margin-bottom:48px}
+.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;margin-bottom:12px}
+.sec-head p{color:var(--muted);max-width:620px;margin:0 auto}
+
+/* feature grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 24px;transition:.2s;position:relative}
+.card:hover{transform:translateY(-4px);border-color:rgba(242,193,78,.4);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.card .ico{font-size:1.6rem;margin-bottom:14px;display:block}
+.card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;font-family:'Inter',sans-serif}
+.card p{color:var(--muted);font-size:.92rem}
+
+/* commands */
+.cmds{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.cmd-row{display:grid;grid-template-columns:230px 1fr;gap:16px;padding:13px 22px;border-bottom:1px solid var(--line);font-size:.92rem}
+.cmd-row:last-child{border-bottom:none}
+.cmd-row code{color:var(--gold);font-weight:600;white-space:nowrap}
+.cmd-row span{color:var(--muted)}
+@media(max-width:640px){.cmd-row{grid-template-columns:1fr;gap:2px}}
+
+/* install steps */
+.steps{counter-reset:step;display:grid;gap:16px;max-width:760px;margin:0 auto}
+.step{display:flex;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;align-items:flex-start}
+.step::before{counter-increment:step;content:counter(step);flex:0 0 34px;height:34px;border-radius:50%;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.4);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif}
+.step h3{font-size:1rem;margin-bottom:4px;font-family:'Inter',sans-serif;font-weight:600}
+.step p{color:var(--muted);font-size:.92rem}
+pre.tree{background:#0c101c;border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--muted);font-size:.85rem;overflow-x:auto;margin-top:12px}
+pre.tree b{color:var(--gold);font-weight:600}
+
+/* changelog */
+.log{max-width:760px;margin:0 auto}
+.log-item{border-left:2px solid var(--line);padding:0 0 26px 22px;position:relative}
+.log-item::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(242,193,78,.6)}
+.log-item h3{font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--gold);margin-bottom:6px}
+.log-item p{color:var(--muted);font-size:.92rem}
+
+/* free banner */
+.free{text-align:center;background:linear-gradient(120deg,rgba(242,193,78,.08),rgba(91,157,255,.06));border:1px solid rgba(242,193,78,.25);border-radius:18px;padding:52px 30px}
+.free h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:14px}
+.free p{color:var(--muted);max-width:640px;margin:0 auto 8px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.85rem;text-align:center}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--gold)}
+footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand"><span class="pin"></span>ZorosLogPose</div>
+    <nav class="nav">
+      <a href="#features">Features</a>
+      <a href="#commands">Commands</a>
+      <a href="#install">Install</a>
+      <a href="#changelog">Changelog</a>
+      <a href="https://github.com/LuisEGarciaF/ZorosLogPose">GitHub</a>
+    </nav>
+  </div>
+</div>
+
+<header class="hero wrap">
+  <span class="eyebrow">WoW: Forever · 1.60.1 · Free forever</span>
+  <h1>The <span class="accent">1–60 leveling guide</span><br>that plays the route for you.</h1>
+  <p class="sub">A fully generated questing route for WoW: Forever — both factions, every race and class, with waypoints, an arrow, auto turn-ins and a hardcore-safe path. One addon, no paywall.</p>
+  <div class="cta">
+    <a class="btn btn-gold" href="#install">Install the addon</a>
+    <a class="btn btn-ghost" href="https://github.com/LuisEGarciaF/ZorosLogPose">View on GitHub</a>
+  </div>
+  <p class="meta-line">Current release <code>0.76.7</code> · Type <code>/og</code> in game to start.</p>
+
+  <div class="stats">
+    <div class="stat"><b>2,000+</b><span>quests per route</span></div>
+    <div class="stat"><b>1–60</b><span>one continuous path</span></div>
+    <div class="stat"><b>8 races</b><span>4 Horde · 4 Alliance</span></div>
+    <div class="stat"><b>$0</b><span>forever, no upsell</span></div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Everything the route does</h2>
+      <p>No TomTom required, no spreadsheet to follow. The addon generates the path, draws the arrow, and moves with your quest log.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><span class="ico">🧭</span><h3>Native waypoint arrow</h3><p>A clean arrow and map pin out of the box. TomTom is optional — pick it only if you prefer its arrow.</p></div>
+      <div class="card"><span class="ico">🗼</span><h3>World marker beam</h3><p>A column of light standing on the current objective, with a floating head, ground ring and off-screen rim arrow.</p></div>
+      <div class="card"><span class="ico">📜</span><h3>Auto accept &amp; turn-in</h3><p>Opt-in and strict: it only touches the step's own quest. Picks the smartest reward for your class and spec.</p></div>
+      <div class="card"><span class="ico">🎒</span><h3>Bag &amp; bank advisor</h3><p>Tracks the quest items you need and tells you what is safe to sell or deposit. No more bank trips of doom.</p></div>
+      <div class="card"><span class="ico">🛏️</span><h3>Hearthstone hints</h3><p>Flight paths, zeppelins, boats and hearthstone steps are built into the route, including cross-zone turn-ins.</p></div>
+      <div class="card"><span class="ico">📈</span><h3>Pacing gauge</h3><p>An always-on XP bar shows the level the route expects here and where the next grind block is. Never fall behind.</p></div>
+      <div class="card"><span class="ico">💀</span><h3>Hardcore mode</h3><p>A separate safer route that skips dungeons, elites and dense caves, and paces you to stay above quest level.</p></div>
+      <div class="card"><span class="ico">🎯</span><h3>Target button</h3><p>One click or key bind targets the current objective's mob or quest giver, honouring your live quest log.</p></div>
+      <div class="card"><span class="ico">🔎</span><h3>Quest search</h3><p>Off-route quest? Look it up by name or ID and get generated steps for it. <code>/og back</code> returns you.</p></div>
+      <div class="card"><span class="ico">⚡</span><h3>Speedrun route</h3><p>Low-value quests and open-world elites dropped, auto accept/turn-in, plus abandon and item-cleanup advice.</p></div>
+      <div class="card"><span class="ico">🗺️</span><h3>Zone brackets</h3><p>The route is level-ordered into zone brackets and rolls forward bracket by bracket. Jump anywhere with <code>/og bracket</code>.</p></div>
+      <div class="card"><span class="ico">💾</span><h3>Progress per character</h3><p>Quit and come back exactly where you left off. <code>/og reset</code> starts over.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="commands">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>One command to run them all</h2>
+      <p>Everything hangs off <code>/og</code>. Run it bare to print the full list.</p>
+    </div>
+    <div class="cmds">
+      <div class="cmd-row"><code>/og</code><span>toggle the addon panel</span></div>
+      <div class="cmd-row"><code>/og next | prev | skip</code><span>step control — <code>/og unskip</code> undoes the last skip</span></div>
+      <div class="cmd-row"><code>/og level [n]</code><span>jump to your level, or to level n</span></div>
+      <div class="cmd-row"><code>/og bracket [n|name]</code><span>list or jump to a zone bracket</span></div>
+      <div class="cmd-row"><code>/og current</code><span>jump to whatever your quest log says is next</span></div>
+      <div class="cmd-row"><code>/og auto on|off</code><span>re-sync to your quest log</span></div>
+      <div class="cmd-row"><code>/og autoquest on|off</code><span>auto accept &amp; turn-in for the shown step</span></div>
+      <div class="cmd-row"><code>/og search &lt;name|id&gt;</code><span>steps for an off-route quest</span></div>
+      <div class="cmd-row"><code>/og recommend</code><span>best zone for your level (panel <b>Lv</b> button)</span></div>
+      <div class="cmd-row"><code>/og speed on|off</code><span>speedrun route (panel <b>bunny</b> button)</span></div>
+      <div class="cmd-row"><code>/og grey on|off</code><span>walk past grey quests you out-levelled</span></div>
+      <div class="cmd-row"><code>/og hc on|off</code><span>hardcore mode</span></div>
+      <div class="cmd-row"><code>/og target | arrow | beam</code><span>the target button, arrow and beam</span></div>
+      <div class="cmd-row"><code>/og status</code><span>version and current step</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Install in three steps</h2>
+      <p>The addon is five folders. They must all sit directly under <code>Interface/AddOns/</code> — never nested inside one another.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3>Download the release</h3>
+          <p>Grab the latest build from the CurseForge project (ID 1735965) or the GitHub repo.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Unzip into Interface/AddOns/</h3>
+          <pre class="tree">Interface/AddOns/
+├── <b>ZorosLogPose/</b>               ← the addon itself
+├── <b>ZorosLogPose_Horde/</b>         ← Horde route data
+├── <b>ZorosLogPose_Alliance/</b>      ← Alliance route data
+├── <b>ZorosLogPose_HC/</b>            ← hardcore routes
+├── <b>ZorosLogPose_Speed/</b>         ← speedrun route
+└── <b>ZorosLogPose_QuestIndex/</b>    ← quest-search index</pre>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Restart the client, type /og</h3>
+          <p>First install needs a full client restart — <code>/reload</code> does not rescan AddOns. Updates only need <code>/reload</code>. Then <code>/og</code> shows the panel and the arrow takes you from step one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="changelog">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Recent releases</h2>
+      <p>Every change is logged. The route is generated, not hand-written, so fixes ship fast.</p>
+    </div>
+    <div class="log">
+      <div class="log-item">
+        <h3>0.76.7 — objectives on the way</h3>
+        <p>Kill and loot objectives are done on the way when the route already passes near them — about 13–19 objectives per route moved, roughly 2–3% less walking. Same quests, same XP, same flights.</p>
+      </div>
+      <div class="log-item">
+        <h3>0.76.6 — QuestieDB 1.1.8, three new dungeon runs</h3>
+        <p>Quest data updated to QuestieDB 1.1.8. More real quest XP, plus new dungeon runs: Blackmaw Hold and Alcaz Prison on both factions.</p>
+      </div>
+      <div class="log-item">
+        <h3>Hardcore-safe by design</h3>
+        <p>Named elite and group kill quests are deliberately left out of the HC route, with grind steps only where needed to stay on pace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="free">
+      <h2>Completely free. That's the whole point.</h2>
+      <p>No paywall. No premium tier. No subscription. No "unlock the rest of the guide" wall. Every step from 1 to 60, both factions, every race and class — included the moment you install.</p>
+      <p>If anyone ever tells you there's a paid version, they're thinking of a different addon.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <a href="https://github.com/LuisEGarciaF/ZorosLogPose">GitHub</a>
+      <a href="https://www.curseforge.com/wow/addons/zoroslogpose">CurseForge</a>
+      <a href="https://github.com/LuisEGarciaF/ZorosLogPose/blob/main/CHANGELOG.md">Full changelog</a>
+      <a href="https://github.com/Questie/Questie">QuestieDB (data)</a>
+    </div>
+    <p>ZorosLogPose — route data derived from QuestieDB. Bundles LibStub, LibDataBroker-1.1 and LibDBIcon-1.0, each under its own licence.</p>
+  </div>
+</footer>
+
+</body>
+</html>
