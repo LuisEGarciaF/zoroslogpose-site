@@ -5,177 +5,519 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ZorosLogPose — The 1–60 Leveling Guide for WoW: Forever</title>
 <meta name="description" content="A fully generated 1–60 questing route for WoW: Forever. Both factions, every race and class, hardcore-safe. Free, forever.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f17'/%3E%3Ccircle cx='16' cy='16' r='9.5' fill='none' stroke='%23f0b844' stroke-width='1.6'/%3E%3Cpath d='M16 7.5l2.2 6.3 6.3 2.2-6.3 2.2-2.2 6.3-2.2-6.3-6.3-2.2 6.3-2.2z' fill='%23f0b844'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0a0c12; --bg2:#0f1320; --panel:#141a2a; --panel2:#1a2136;
-  --line:#26304a; --text:#e8ecf5; --muted:#9aa6c0;
-  --gold:#f2c14e; --gold2:#ffd97a; --blue:#5b9dff; --green:#5ad08f; --red:#e06c6c;
+  --canvas:#0b0f17; --surface:#111726; --surface2:#182033;
+  --border:#26304a; --text:#e9ecf4; --muted:#8b94ab;
+  --gold:#f0b844; --gold-hi:#ffd97a; --emerald:#3fd68f; --red:#e5484d;
+  /* in-game panel palette (from UI.lua) — only inside the panel mock */
+  --p-bg:rgba(15,11,8,.97); --p-border:#a8783f; --p-border-hi:#ebb366;
+  --p-btn:#1c160e; --p-btn-hi:#4d3519; --p-section:#34291a;
+  --p-gold:#f5cc73; --p-bronze:#c79e61; --p-title:#ffedc7; --p-text:#dbccb3;
+  --p-dim:#9e8c75; --p-done:#73d973; --p-fight:#e6594d; --p-accept:#73b3f2;
+  --p-xp:#b866f2; --p-farm:#e64d4d;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+body{background:var(--canvas);color:var(--text);font-family:'Sora',system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0;z-index:-1;
   background:
-    radial-gradient(1200px 600px at 80% -10%, rgba(242,193,78,.07), transparent 60%),
-    radial-gradient(900px 500px at -10% 30%, rgba(91,157,255,.06), transparent 60%),
-    radial-gradient(1000px 800px at 50% 110%, rgba(242,193,78,.05), transparent 60%),
-    var(--bg);}
-h1,h2,h3,.display{font-family:'Cinzel',serif}
+    radial-gradient(1100px 560px at 85% -10%, rgba(240,184,68,.06), transparent 60%),
+    radial-gradient(900px 520px at -10% 35%, rgba(63,214,143,.045), transparent 60%),
+    radial-gradient(1000px 760px at 50% 112%, rgba(240,184,68,.04), transparent 60%),
+    var(--canvas);}
+h1,h2,h3,.display{font-family:'Sora',sans-serif}
 a{color:var(--gold);text-decoration:none}
-a:hover{color:var(--gold2)}
-code,pre{font-family:'JetBrains Mono',monospace}
-.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+a:hover{color:var(--gold-hi)}
+code,pre,.mono{font-family:'JetBrains Mono',monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+::selection{background:rgba(240,184,68,.28)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.rv.on{opacity:1;transform:none}
 
 /* top bar */
-.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(10,12,18,.82);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
-.brand{display:flex;align-items:center;gap:10px;font-family:'Cinzel',serif;font-weight:700;font-size:1.05rem;color:var(--text)}
-.brand .pin{width:14px;height:14px;background:var(--gold);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 0 12px rgba(242,193,78,.7)}
-.nav{display:flex;gap:22px;font-size:.92rem}
-.nav a{color:var(--muted);font-weight:500}
-.nav a:hover{color:var(--text)}
-@media(max-width:760px){.nav{display:none}}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,15,23,.84);border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.02rem;color:var(--text);letter-spacing:-.01em}
+.brand:hover{color:var(--text)}
+.navlinks{display:flex;align-items:center;gap:22px;font-size:.9rem}
+.navlinks a{color:var(--muted);font-weight:500}
+.navlinks a:hover{color:var(--text)}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(120deg,#e9b83f,#f6d377);color:#241c05 !important;font-weight:700;padding:8px 16px;border-radius:9px;box-shadow:0 4px 18px rgba(240,184,68,.25)}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(240,184,68,.35)}
+@media(max-width:860px){
+  .navlinks a:not(.nav-cta){display:none}
+  .brand{white-space:nowrap;font-size:.95rem}
+  .nav-cta{font-size:.76rem;padding:7px 12px;white-space:nowrap;gap:0}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:9px;font-weight:700;font-size:.95rem;border:1px solid transparent;transition:.18s;cursor:pointer}
+.btn-gold{background:linear-gradient(120deg,#e9b83f,#f6d377);color:#241c05;box-shadow:0 6px 24px rgba(240,184,68,.28)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(240,184,68,.4);color:#241c05}
+.btn-ghost{border-color:var(--border);color:var(--text);background:rgba(255,255,255,.02)}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold-hi)}
 
 /* hero */
-.hero{padding:96px 0 64px;text-align:center;position:relative}
-.eyebrow{display:inline-block;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(242,193,78,.35);padding:6px 14px;border-radius:999px;margin-bottom:26px;background:rgba(242,193,78,.06)}
-.hero h1{font-size:clamp(2.4rem,6vw,4rem);font-weight:900;line-height:1.12;margin-bottom:20px}
-.hero h1 .accent{background:linear-gradient(120deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.sub{max-width:640px;margin:0 auto 34px;color:var(--muted);font-size:1.12rem}
-.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 26px;border-radius:10px;font-weight:600;font-size:.98rem;border:1px solid transparent;transition:.18s}
-.btn-gold{background:linear-gradient(120deg,#e9b83f,#f6d377);color:#241c05;box-shadow:0 6px 24px rgba(242,193,78,.28)}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(242,193,78,.4);color:#241c05}
-.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.02)}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold2)}
-.meta-line{margin-top:30px;color:var(--muted);font-size:.86rem}
-.meta-line code{color:var(--gold);background:rgba(242,193,78,.08);padding:2px 8px;border-radius:6px}
+header{padding:88px 0 56px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:52px;align-items:center}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:44px}}
+.eyebrow{display:inline-block;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(240,184,68,.35);padding:6px 14px;border-radius:999px;margin-bottom:24px;background:rgba(240,184,68,.06);font-weight:600}
+h1{font-size:clamp(2.3rem,5.2vw,3.9rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin-bottom:20px}
+h1 .accent{background:linear-gradient(120deg,var(--gold),var(--gold-hi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{max-width:560px;color:var(--muted);font-size:1.08rem;margin-bottom:30px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.meta-line{color:var(--muted);font-size:.85rem}
+.meta-line b{color:var(--text);font-weight:600}
+.meta-line code{color:var(--gold);background:rgba(240,184,68,.08);padding:2px 8px;border-radius:6px;font-size:.82rem}
 
 /* stats strip */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin:40px auto 0;max-width:900px}
-.stat{background:var(--panel);padding:22px 14px;text-align:center}
-.stat b{display:block;font-family:'Cinzel',serif;font-size:1.5rem;color:var(--gold);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin:44px auto 0;max-width:920px}
+.stat{background:var(--surface);padding:22px 14px;text-align:center}
+.stat b{display:block;font-size:1.45rem;color:var(--gold);font-weight:800;letter-spacing:-.01em}
 .stat span{font-size:.8rem;color:var(--muted)}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
 
-/* sections */
-section{padding:72px 0}
-.sec-head{text-align:center;margin-bottom:48px}
-.sec-head h2{font-size:clamp(1.7rem,3.6vw,2.4rem);font-weight:700;margin-bottom:12px}
-.sec-head p{color:var(--muted);max-width:620px;margin:0 auto}
+/* ============ the in-game panel mock ============ */
+.hero-panel{display:flex;flex-direction:column;align-items:center;gap:14px}
+.zpanel{position:relative;width:100%;max-width:390px;background:var(--p-bg);border:1px solid var(--p-border);border-radius:12px;padding:10px 12px 12px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4),0 0 44px rgba(240,184,68,.07)}
+.zp-titlebar{display:flex;align-items:center;justify-content:center;position:relative;height:26px;margin-bottom:8px}
+.zp-title{color:var(--p-bronze);font-weight:700;font-size:.82rem;letter-spacing:.04em}
+.zp-wins{position:absolute;right:0;top:2px;display:flex;gap:5px}
+.zp-win{width:17px;height:17px;border-radius:4px;background:var(--p-btn);border:1px solid var(--p-section);color:var(--p-bronze);font-size:.66rem;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.zp-win:hover{background:var(--p-btn-hi);color:var(--p-border-hi)}
+.zp-strip{display:flex;align-items:center;gap:7px;background:var(--p-section);border-radius:7px;padding:4px 9px;margin-bottom:9px}
+.zp-zone{color:var(--p-gold);font-weight:700;font-size:.78rem}
+.zp-range{color:var(--p-dim);font-size:.68rem}
+.zp-chev{color:var(--p-bronze);font-size:.6rem;transform:translateY(1px)}
+.zp-strip .sp{flex:1}
+.zp-of{color:var(--p-dim);font-size:.68rem}
+.zp-divider{width:1px;height:14px;background:rgba(0,0,0,.45)}
+.zp-best{color:var(--p-bronze);font-size:.72rem;font-weight:600;cursor:pointer}
+.zp-best:hover{color:var(--p-border-hi)}
+.zp-stepTitle{color:var(--p-title);font-weight:700;font-size:.95rem;margin:2px 2px 4px}
+.zp-obj{color:var(--p-text);font-size:.78rem;margin:0 2px 3px;line-height:1.45}
+.zp-verb{color:var(--p-fight);font-weight:700}
+.zp-verb.accept{color:var(--p-accept)}
+.zp-cnt{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--p-text)}
+.zp-meta{display:flex;gap:8px;align-items:center;color:var(--p-dim);font-size:.7rem;margin:0 2px 9px}
+.zp-safe{color:var(--p-done);font-weight:600}
+.zp-prog{display:flex;justify-content:space-between;color:var(--p-bronze);font-size:.68rem;margin:0 2px 3px}
+.zp-xptrack{position:relative;height:10px;border-radius:5px;background:var(--p-btn);border:1px solid var(--p-section);overflow:hidden;display:flex;margin:0 2px 4px}
+.zp-xpfill{height:100%;background:var(--p-xp);width:0;transition:width 1.1s cubic-bezier(.22,.8,.3,1)}
+.zp-xpend{height:100%;background:var(--p-accept);width:0;transition:width 1.1s cubic-bezier(.22,.8,.3,1) .15s}
+.zp-xplabel{display:flex;justify-content:space-between;color:var(--p-dim);font-size:.66rem;margin:0 2px 8px}
+.zp-xplabel .pend{color:var(--p-accept)}
+.zp-pace,.zp-bank{color:var(--p-dim);font-size:.68rem;margin:0 2px 3px;line-height:1.5}
+.zp-btns{display:flex;gap:5px;margin-top:10px}
+.zp-btn{flex:1;background:var(--p-btn);border:1px solid var(--p-section);border-radius:6px;color:var(--p-bronze);font-family:'Sora',sans-serif;font-weight:600;font-size:.68rem;padding:6px 0;cursor:pointer;transition:.15s}
+.zp-btn:hover{background:var(--p-btn-hi);color:var(--p-border-hi);border-color:var(--p-border)}
+.zp-btn:active{transform:translateY(1px)}
+.zp-minimap{position:absolute;left:-16px;bottom:-14px;width:38px;height:38px;border-radius:50%;background:#0d1220;border:2px solid var(--p-border);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.hero-hint{color:var(--muted);font-size:.78rem;min-height:1.2em}
+.rollline{color:var(--muted);font-size:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:8px 14px;max-width:390px}
+.rollline b{color:var(--text)}
+.rollline .ok{color:var(--emerald);font-weight:600}
 
-/* feature grid */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid{grid-template-columns:1fr}}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 24px;transition:.2s;position:relative}
-.card:hover{transform:translateY(-4px);border-color:rgba(242,193,78,.4);box-shadow:0 12px 32px rgba(0,0,0,.35)}
-.card .ico{font-size:1.6rem;margin-bottom:14px;display:block}
-.card h3{font-size:1.05rem;font-weight:700;margin-bottom:8px;font-family:'Inter',sans-serif}
-.card p{color:var(--muted);font-size:.92rem}
+/* ============ sections ============ */
+section{padding:96px 0}
+@media(max-width:700px){section{padding:60px 0}}
+.kicker{display:inline-block;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:12px}
+h2{font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:12px;line-height:1.15}
+.lede{color:var(--muted);max-width:640px;margin-bottom:44px;font-size:1.02rem}
+.sec-head-center{text-align:center}
+.sec-head-center .lede{margin-left:auto;margin-right:auto}
 
-/* commands */
-.cmds{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.cmd-row{display:grid;grid-template-columns:230px 1fr;gap:16px;padding:13px 22px;border-bottom:1px solid var(--line);font-size:.92rem}
+/* route divider strip (quest-gold band, like the rarity strip on NLR) */
+.route-band{height:3px;background:linear-gradient(90deg,transparent,rgba(240,184,68,.5) 20%,rgba(63,214,143,.5) 50%,rgba(240,184,68,.5) 80%,transparent);max-width:1120px;margin:0 auto}
+
+/* ============ THE ROAD ============ */
+#road .roadsvg{width:100%;height:auto;display:block}
+.road-note{text-align:center;color:var(--muted);font-size:.88rem;margin-top:26px}
+.road-note code{color:var(--gold);background:rgba(240,184,68,.08);padding:2px 8px;border-radius:6px;font-size:.82rem}
+.route-list{display:none}
+@media(max-width:860px){
+  #road .roadsvg{display:none}
+  .route-list{display:flex;flex-direction:column;gap:0;max-width:420px;margin:0 auto;position:relative}
+  .route-list::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;width:2px;background:repeating-linear-gradient(180deg,var(--emerald) 0 8px,transparent 8px 14px);opacity:.55}
+  .rl-item{display:flex;gap:16px;align-items:center;padding:9px 0;position:relative}
+  .rl-num{flex:0 0 32px;height:32px;border-radius:50%;background:var(--surface);border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+  .rl-item.end .rl-num{background:var(--gold);color:#241c05}
+  .rl-name{font-weight:700;font-size:.95rem}
+  .rl-range{color:var(--muted);font-size:.78rem;font-family:'JetBrains Mono',monospace;margin-left:8px}
+}
+
+/* ============ features ============ */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:920px){.feat-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.feat-grid{grid-template-columns:1fr}}
+.feat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px 22px;transition:.2s;position:relative}
+.feat:hover{transform:translateY(-4px);border-color:rgba(240,184,68,.45);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.feat .ic{width:38px;height:38px;border-radius:9px;background:rgba(240,184,68,.08);border:1px solid rgba(240,184,68,.25);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.feat h3{font-size:1rem;font-weight:700;margin-bottom:6px;display:flex;align-items:baseline;gap:8px}
+.feat h3 .qmark{color:var(--gold);font-family:'JetBrains Mono',monospace;font-weight:600;font-size:.95rem}
+.feat p{color:var(--muted);font-size:.9rem}
+.feat p code{color:var(--gold);font-size:.82rem}
+
+/* ============ pacing ============ */
+#pacing .pace-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+@media(max-width:860px){#pacing .pace-grid{grid-template-columns:1fr}}
+.pace-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:30px 28px}
+.pace-card h3{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:18px}
+.bigbar{height:16px;border-radius:8px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;display:flex;margin-bottom:8px}
+.bigbar .seg{height:100%}
+.seg-you{background:linear-gradient(90deg,#9a4fe0,var(--p-xp));width:0;transition:width 1.2s cubic-bezier(.22,.8,.3,1)}
+.seg-quest{background:var(--p-accept);width:0;transition:width 1.2s cubic-bezier(.22,.8,.3,1) .2s}
+.seg-farm{background:var(--p-farm);width:0;transition:width 1.2s cubic-bezier(.22,.8,.3,1) .35s}
+.bigbar-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem;font-family:'JetBrains Mono',monospace;margin-bottom:22px}
+.legend{display:grid;gap:10px}
+.legend div{display:flex;gap:10px;align-items:baseline;font-size:.86rem;color:var(--muted)}
+.legend .dot{flex:0 0 10px;height:10px;border-radius:3px;transform:translateY(1px)}
+.legend b{color:var(--text);font-weight:600}
+.pace-copy p{color:var(--muted);margin-bottom:16px;font-size:.98rem}
+.pace-copy p b{color:var(--text)}
+.hc-note{border:1px solid rgba(229,72,77,.35);background:rgba(229,72,77,.06);border-radius:12px;padding:16px 18px;font-size:.88rem;color:var(--muted)}
+.hc-note b{color:var(--red)}
+.hc-note .skull{margin-right:8px}
+
+/* ============ commands ============ */
+.cmds{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;max-width:860px;margin:0 auto}
+.cmd-row{display:grid;grid-template-columns:270px 1fr;gap:16px;padding:12px 22px;border-bottom:1px solid var(--border);font-size:.9rem}
 .cmd-row:last-child{border-bottom:none}
-.cmd-row code{color:var(--gold);font-weight:600;white-space:nowrap}
+.cmd-row code{color:var(--gold);font-weight:600;white-space:nowrap;font-size:.86rem}
 .cmd-row span{color:var(--muted)}
+.cmd-row span code{color:var(--text);background:var(--surface2);padding:1px 6px;border-radius:5px;font-size:.8rem}
 @media(max-width:640px){.cmd-row{grid-template-columns:1fr;gap:2px}}
 
-/* install steps */
-.steps{counter-reset:step;display:grid;gap:16px;max-width:760px;margin:0 auto}
-.step{display:flex;gap:18px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px 24px;align-items:flex-start}
-.step::before{counter-increment:step;content:counter(step);flex:0 0 34px;height:34px;border-radius:50%;background:rgba(242,193,78,.12);border:1px solid rgba(242,193,78,.4);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Cinzel',serif}
-.step h3{font-size:1rem;margin-bottom:4px;font-family:'Inter',sans-serif;font-weight:600}
-.step p{color:var(--muted);font-size:.92rem}
-pre.tree{background:#0c101c;border:1px solid var(--line);border-radius:10px;padding:16px 18px;color:var(--muted);font-size:.85rem;overflow-x:auto;margin-top:12px}
+/* ============ install ============ */
+.steps{counter-reset:step;display:grid;gap:16px;max-width:780px;margin:0 auto}
+.step{display:flex;gap:18px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;align-items:flex-start;min-width:0}
+.step>div{min-width:0;flex:1}
+.step::before{counter-increment:step;content:counter(step);flex:0 0 34px;height:34px;border-radius:50%;background:rgba(240,184,68,.1);border:1px solid rgba(240,184,68,.4);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:700}
+.step h3{font-size:1rem;margin-bottom:4px;font-weight:600}
+.step p{color:var(--muted);font-size:.9rem}
+.step p code{color:var(--gold);font-size:.84rem}
+pre.tree{background:#0a0e18;border:1px solid var(--border);border-radius:10px;padding:16px 18px;color:var(--muted);font-size:.82rem;overflow-x:auto;margin-top:12px;line-height:1.7}
 pre.tree b{color:var(--gold);font-weight:600}
+pre.tree i{color:var(--emerald);font-style:normal}
 
-/* changelog */
-.log{max-width:760px;margin:0 auto}
-.log-item{border-left:2px solid var(--line);padding:0 0 26px 22px;position:relative}
-.log-item::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(242,193,78,.6)}
-.log-item h3{font-family:'JetBrains Mono',monospace;font-size:.95rem;color:var(--gold);margin-bottom:6px}
+/* ============ changelog ============ */
+.log{max-width:780px;margin:0 auto;position:relative}
+.log::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:repeating-linear-gradient(180deg,rgba(240,184,68,.5) 0 8px,transparent 8px 14px)}
+.log-item{padding:0 0 28px 30px;position:relative}
+.log-item::before{content:"";position:absolute;left:0;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px rgba(240,184,68,.55);border:2px solid var(--canvas)}
+.log-item h3{font-family:'JetBrains Mono',monospace;font-size:.92rem;color:var(--gold);margin-bottom:6px;font-weight:600}
 .log-item p{color:var(--muted);font-size:.92rem}
+.log-item p b{color:var(--text);font-weight:600}
 
-/* free banner */
-.free{text-align:center;background:linear-gradient(120deg,rgba(242,193,78,.08),rgba(91,157,255,.06));border:1px solid rgba(242,193,78,.25);border-radius:18px;padding:52px 30px}
-.free h2{font-size:clamp(1.5rem,3.4vw,2.2rem);margin-bottom:14px}
+/* ============ free banner ============ */
+.free{text-align:center;background:linear-gradient(120deg,rgba(240,184,68,.07),rgba(63,214,143,.05));border:1px solid rgba(240,184,68,.25);border-radius:18px;padding:56px 30px;position:relative;overflow:hidden}
+.free::before{content:"!";position:absolute;left:34px;top:26px;font-family:'JetBrains Mono',monospace;font-size:2.6rem;font-weight:600;color:rgba(240,184,68,.16)}
+.free::after{content:"?";position:absolute;right:34px;bottom:20px;font-family:'JetBrains Mono',monospace;font-size:2.6rem;font-weight:600;color:rgba(63,214,143,.14)}
+.free h2{margin-bottom:14px}
 .free p{color:var(--muted);max-width:640px;margin:0 auto 8px}
+.free p b{color:var(--text)}
 
 /* footer */
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted);font-size:.85rem;text-align:center}
+footer{border-top:1px solid var(--border);padding:38px 0;color:var(--muted);font-size:.85rem;text-align:center}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--gold)}
 footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+footer p{margin-bottom:6px}
+
+/* reduced motion */
+@media(prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .route-dash{animation:none !important}
+  .zp-xpfill,.zp-xpend,.seg-you,.seg-quest,.seg-farm{transition:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
 
-<div class="top">
+<nav>
   <div class="wrap">
-    <div class="brand"><span class="pin"></span>ZorosLogPose</div>
-    <nav class="nav">
+    <a class="brand" href="#top" aria-label="ZorosLogPose, back to top">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <rect x="1" y="1" width="24" height="24" rx="6" fill="#111726" stroke="#f0b844" stroke-width="1.5"/>
+        <circle cx="13" cy="13" r="7.4" fill="none" stroke="#f0b844" stroke-width="1.2" opacity=".75"/>
+        <path d="M13 6.4l1.7 4.9 4.9 1.7-4.9 1.7-1.7 4.9-1.7-4.9-4.9-1.7 4.9-1.7z" fill="#f0b844"/>
+        <circle cx="13" cy="13" r="1.5" fill="#0b0f17"/>
+      </svg>
+      <span>ZorosLogPose</span>
+    </a>
+    <div class="navlinks">
+      <a href="#road">The road</a>
       <a href="#features">Features</a>
+      <a href="#pacing">Pacing</a>
       <a href="#commands">Commands</a>
       <a href="#install">Install</a>
       <a href="#changelog">Changelog</a>
-      <a href="https://www.curseforge.com/wow/addons/zoroslogpose">CurseForge</a>
-    </nav>
+      <a class="nav-cta" href="https://www.curseforge.com/wow/addons/zoroslogpose" target="_blank" rel="noopener">Download on CurseForge</a>
+    </div>
   </div>
-</div>
+</nav>
 
-<header class="hero wrap">
-  <span class="eyebrow">WoW: Forever · 1.60.1 · Free forever</span>
-  <h1>The <span class="accent">1–60 leveling guide</span><br>that plays the route for you.</h1>
-  <p class="sub">A fully generated questing route for WoW: Forever — both factions, every race and class, with waypoints, an arrow, auto turn-ins and a hardcore-safe path. One addon, no paywall.</p>
-  <div class="cta">
-    <a class="btn btn-gold" href="#install">Install the addon</a>
-    <a class="btn btn-ghost" href="https://www.curseforge.com/wow/addons/zoroslogpose">Get it on CurseForge</a>
+<header id="top">
+  <div class="wrap hero-grid">
+    <div class="hero rv on">
+      <span class="eyebrow">WoW: Forever · 1.60.1 · Free forever</span>
+      <h1>The <span class="accent">1–60 leveling guide</span> that walks the route for you.</h1>
+      <p class="sub">A fully generated questing route for WoW: Forever — both factions, every race and class, with waypoints, an arrow, auto turn-ins and a hardcore-safe path. One addon, no paywall.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="https://www.curseforge.com/wow/addons/zoroslogpose" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M7.5 1v9m0 0L4 6.5M7.5 10l3.5-3.5M2 13h11" stroke="#241c05" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Install the addon
+        </a>
+        <a class="btn btn-ghost" href="#road">See the road</a>
+      </div>
+      <p class="meta-line">Current release <b>0.76.8</b> · <b>686</b> downloads · type <code>/og</code> in game to start.</p>
+    </div>
+
+    <div class="hero-panel rv on">
+      <div class="zpanel" role="group" aria-label="The ZorosLogPose in-game panel: a route step card with a bracket strip, objectives, an XP pacing bar and step buttons.">
+        <div class="zp-titlebar">
+          <span class="zp-title">ZorosLogPose</span>
+          <span class="zp-wins"><span class="zp-win" aria-hidden="true">–</span><span class="zp-win" aria-hidden="true">×</span></span>
+        </div>
+        <div class="zp-strip">
+          <span class="zp-zone" id="zpZone">Durotar</span>
+          <span class="zp-range" id="zpRange">1–10</span>
+          <span class="zp-chev" aria-hidden="true">▼</span>
+          <span class="sp"></span>
+          <span class="zp-of" id="zpOf">2 of 61</span>
+          <span class="zp-divider" aria-hidden="true"></span>
+          <span class="zp-best">Best</span>
+        </div>
+        <div class="zp-stepTitle" id="zpTitle">Cutting Teeth</div>
+        <div class="zp-obj"><span class="zp-verb" id="zpVerb">Kill</span> <span id="zpObj">10 Mottled Boars</span> <span class="zp-cnt" id="zpCnt">3/10</span></div>
+        <div class="zp-meta"><span class="zp-safe" id="zpSafe">safe</span><span>·</span><span id="zpZone2">Durotar</span><span>·</span><span class="mono" id="zpCoords">[45, 70]</span></div>
+        <div class="zp-prog"><span>Route progress</span><span id="zpPct">3%</span></div>
+        <div class="zp-xptrack" aria-hidden="true">
+          <div class="zp-xpfill" id="zpFill"></div>
+          <div class="zp-xpend" id="zpPend"></div>
+        </div>
+        <div class="zp-xplabel"><span>Level XP</span><span class="pend" id="zpPendLabel">+170 XP on turn-in</span></div>
+        <div class="zp-pace" id="zpPace">Route expects Lv 1–13 · you are Lv 1 · next grind at 4</div>
+        <div class="zp-bank">Bank advisor: 2 quest items safe to deposit</div>
+        <div class="zp-btns">
+          <button class="zp-btn" id="zpPrev" type="button">Prev</button>
+          <button class="zp-btn" id="zpNext" type="button">Next</button>
+          <button class="zp-btn" type="button">Skip</button>
+          <button class="zp-btn" type="button">Sync</button>
+          <button class="zp-btn" type="button">Auto</button>
+          <button class="zp-btn" type="button">Arrow</button>
+        </div>
+        <div class="zp-minimap" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 26 26" fill="none"><circle cx="13" cy="13" r="8.4" fill="none" stroke="#f0b844" stroke-width="1.6"/><path d="M13 5.6l2 5.4 5.4 2-5.4 2-2 5.4-2-5.4-5.4-2 5.4-2z" fill="#f0b844"/></svg>
+        </div>
+      </div>
+      <div class="hero-hint" id="zpHint" aria-live="polite">This is the real panel layout. Press Next.</div>
+      <div class="rollline"><b>Step 2 of 61</b> — <span class="ok">arrow on</span>, beam on the boars, progress saved per character.</div>
+    </div>
   </div>
-  <p class="meta-line">Current release <code>0.76.7</code> · Type <code>/og</code> in game to start.</p>
 
-  <div class="stats">
-    <div class="stat"><b>2,000+</b><span>quests per route</span></div>
-    <div class="stat"><b>1–60</b><span>one continuous path</span></div>
-    <div class="stat"><b>8 races</b><span>4 Horde · 4 Alliance</span></div>
-    <div class="stat"><b>$0</b><span>forever, no upsell</span></div>
+  <div class="wrap">
+    <div class="stats rv">
+      <div class="stat"><b>2,000+</b><span>quests per route</span></div>
+      <div class="stat"><b>1–60</b><span>one continuous path</span></div>
+      <div class="stat"><b>61</b><span>zone &amp; dungeon brackets</span></div>
+      <div class="stat"><b>$0</b><span>forever, no upsell</span></div>
+    </div>
   </div>
 </header>
 
+<div class="route-band" aria-hidden="true"></div>
+
+<section id="road">
+  <div class="wrap">
+    <div class="sec-head-center">
+      <span class="kicker rv">The road</span>
+      <h2 class="rv">One route, zone after zone.</h2>
+      <p class="lede rv">The route is level-ordered into brackets and rolls forward bracket by bracket — or jump anywhere with <code style="color:var(--gold)">/og bracket</code>. Dungeons and class-quest brackets slot in where they belong.</p>
+    </div>
+
+    <svg class="roadsvg rv" viewBox="0 0 1200 250" fill="none" role="img" aria-label="A winding route with seven numbered waypoint stops: Durotar 1 to 10, The Barrens 9 to 22, Thousand Needles 23 to 32, Badlands 30 to 40, Searing Gorge 40 to 45, Burning Steppes 48 to 59, Winterspring 50 to 58, ending at level 60.">
+      <path d="M 80 178 C 150 128, 190 100, 250 100 S 370 148, 430 148 S 550 204, 610 204 S 730 136, 790 136 S 900 80, 960 80 S 1080 126, 1120 126" stroke="#26304a" stroke-width="3.5" stroke-linecap="round"/>
+      <path class="route-dash" d="M 80 178 C 150 128, 190 100, 250 100 S 370 148, 430 148 S 550 204, 610 204 S 730 136, 790 136 S 900 80, 960 80 S 1080 126, 1120 126" stroke="#3fd68f" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="10 14" opacity=".85"/>
+      <style>.route-dash{animation:routeflow 2.6s linear infinite}@keyframes routeflow{to{stroke-dashoffset:-48}}@media(prefers-reduced-motion:reduce){.route-dash{animation:none}}</style>
+      <!-- waypoint 1: Durotar -->
+      <g><circle cx="80" cy="178" r="14" fill="#111726" stroke="#f0b844" stroke-width="2"/><text x="80" y="183" text-anchor="middle" fill="#f0b844" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">1</text>
+      <text x="80" y="216" text-anchor="middle" fill="#e9ecf4" font-family="Sora,sans-serif" font-size="14.5" font-weight="700">Durotar</text>
+      <text x="80" y="234" text-anchor="middle" fill="#8b94ab" font-family="JetBrains Mono,monospace" font-size="11.5">1–10</text></g>
+      <!-- waypoint 2: The Barrens -->
+      <g><circle cx="250" cy="100" r="14" fill="#111726" stroke="#f0b844" stroke-width="2"/><text x="250" y="105" text-anchor="middle" fill="#f0b844" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">2</text>
+      <text x="250" y="66" text-anchor="middle" fill="#e9ecf4" font-family="Sora,sans-serif" font-size="14.5" font-weight="700">The Barrens</text>
+      <text x="250" y="46" text-anchor="middle" fill="#8b94ab" font-family="JetBrains Mono,monospace" font-size="11.5">9–22</text></g>
+      <!-- waypoint 3: Thousand Needles -->
+      <g><circle cx="430" cy="148" r="14" fill="#111726" stroke="#f0b844" stroke-width="2"/><text x="430" y="153" text-anchor="middle" fill="#f0b844" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">3</text>
+      <text x="430" y="186" text-anchor="middle" fill="#e9ecf4" font-family="Sora,sans-serif" font-size="14.5" font-weight="700">Thousand Needles</text>
+      <text x="430" y="204" text-anchor="middle" fill="#8b94ab" font-family="JetBrains Mono,monospace" font-size="11.5">23–32</text></g>
+      <!-- waypoint 4: Badlands -->
+      <g><circle cx="610" cy="204" r="14" fill="#111726" stroke="#f0b844" stroke-width="2"/><text x="610" y="209" text-anchor="middle" fill="#f0b844" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">4</text>
+      <text x="610" y="170" text-anchor="middle" fill="#e9ecf4" font-family="Sora,sans-serif" font-size="14.5" font-weight="700">Badlands</text>
+      <text x="610" y="150" text-anchor="middle" fill="#8b94ab" font-family="JetBrains Mono,monospace" font-size="11.5">30–40</text></g>
+      <!-- waypoint 5: Searing Gorge -->
+      <g><circle cx="790" cy="136" r="14" fill="#111726" stroke="#f0b844" stroke-width="2"/><text x="790" y="141" text-anchor="middle" fill="#f0b844" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">5</text>
+      <text x="790" y="174" text-anchor="middle" fill="#e9ecf4" font-family="Sora,sans-serif" font-size="14.5" font-weight="700">Searing Gorge</text>
+      <text x="790" y="192" text-anchor="middle" fill="#8b94ab" font-family="JetBrains Mono,monospace" font-size="11.5">40–45</text></g>
+      <!-- waypoint 6: Burning Steppes -->
+      <g><circle cx="960" cy="80" r="14" fill="#111726" stroke="#f0b844" stroke-width="2"/><text x="960" y="85" text-anchor="middle" fill="#f0b844" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">6</text>
+      <text x="960" y="46" text-anchor="middle" fill="#e9ecf4" font-family="Sora,sans-serif" font-size="14.5" font-weight="700">Burning Steppes</text>
+      <text x="960" y="26" text-anchor="middle" fill="#8b94ab" font-family="JetBrains Mono,monospace" font-size="11.5">48–59</text></g>
+      <!-- waypoint 7: Winterspring -->
+      <g><circle cx="1120" cy="126" r="14" fill="#111726" stroke="#f0b844" stroke-width="2"/><text x="1120" y="131" text-anchor="middle" fill="#f0b844" font-family="JetBrains Mono,monospace" font-size="12" font-weight="600">7</text>
+      <text x="1112" y="164" text-anchor="middle" fill="#e9ecf4" font-family="Sora,sans-serif" font-size="14.5" font-weight="700">Winterspring</text>
+      <text x="1112" y="182" text-anchor="middle" fill="#8b94ab" font-family="JetBrains Mono,monospace" font-size="11.5">50–58</text></g>
+      <!-- the end: level 60 -->
+      <g><circle cx="1160" cy="196" r="15" fill="#f0b844"/><text x="1160" y="201" text-anchor="middle" fill="#241c05" font-family="JetBrains Mono,monospace" font-size="11.5" font-weight="600">60</text>
+      <text x="1160" y="232" text-anchor="middle" fill="#f0b844" font-family="Sora,sans-serif" font-size="13" font-weight="700">the end</text></g>
+      <path d="M 1128 136 C 1140 158, 1148 172, 1156 184" stroke="#3fd68f" stroke-width="2.5" stroke-dasharray="6 8" opacity=".7" stroke-linecap="round"/>
+    </svg>
+
+    <div class="route-list rv" aria-hidden="true">
+      <div class="rl-item"><span class="rl-num">1</span><span class="rl-name">Durotar<span class="rl-range">1–10</span></span></div>
+      <div class="rl-item"><span class="rl-num">2</span><span class="rl-name">The Barrens<span class="rl-range">9–22</span></span></div>
+      <div class="rl-item"><span class="rl-num">3</span><span class="rl-name">Thousand Needles<span class="rl-range">23–32</span></span></div>
+      <div class="rl-item"><span class="rl-num">4</span><span class="rl-name">Badlands<span class="rl-range">30–40</span></span></div>
+      <div class="rl-item"><span class="rl-num">5</span><span class="rl-name">Searing Gorge<span class="rl-range">40–45</span></span></div>
+      <div class="rl-item"><span class="rl-num">6</span><span class="rl-name">Burning Steppes<span class="rl-range">48–59</span></span></div>
+      <div class="rl-item"><span class="rl-num">7</span><span class="rl-name">Winterspring<span class="rl-range">50–58</span></span></div>
+      <div class="rl-item end"><span class="rl-num">60</span><span class="rl-name">the end<span class="rl-range">Lv 60</span></span></div>
+    </div>
+
+    <p class="road-note rv">Plus dungeon-run brackets (Maraudon, BRD, Schom…) and class-quest brackets for all nine classes — <b style="color:var(--text)">61 in the Horde route alone</b>. The route is generated, not hand-written.</p>
+  </div>
+</section>
+
+<div class="route-band" aria-hidden="true"></div>
+
 <section id="features">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Everything the route does</h2>
-      <p>No TomTom required, no spreadsheet to follow. The addon generates the path, draws the arrow, and moves with your quest log.</p>
-    </div>
-    <div class="grid">
-      <div class="card"><span class="ico">🧭</span><h3>Native waypoint arrow</h3><p>A clean arrow and map pin out of the box. TomTom is optional — pick it only if you prefer its arrow.</p></div>
-      <div class="card"><span class="ico">🗼</span><h3>World marker beam</h3><p>A column of light standing on the current objective, with a floating head, ground ring and off-screen rim arrow.</p></div>
-      <div class="card"><span class="ico">📜</span><h3>Auto accept &amp; turn-in</h3><p>Opt-in and strict: it only touches the step's own quest. Picks the smartest reward for your class and spec.</p></div>
-      <div class="card"><span class="ico">🎒</span><h3>Bag &amp; bank advisor</h3><p>Tracks the quest items you need and tells you what is safe to sell or deposit. No more bank trips of doom.</p></div>
-      <div class="card"><span class="ico">🛏️</span><h3>Hearthstone hints</h3><p>Flight paths, zeppelins, boats and hearthstone steps are built into the route, including cross-zone turn-ins.</p></div>
-      <div class="card"><span class="ico">📈</span><h3>Pacing gauge</h3><p>An always-on XP bar shows the level the route expects here and where the next grind block is. Never fall behind.</p></div>
-      <div class="card"><span class="ico">💀</span><h3>Hardcore mode</h3><p>A separate safer route that skips dungeons, elites and dense caves, and paces you to stay above quest level.</p></div>
-      <div class="card"><span class="ico">🎯</span><h3>Target button</h3><p>One click or key bind targets the current objective's mob or quest giver, honouring your live quest log.</p></div>
-      <div class="card"><span class="ico">🔎</span><h3>Quest search</h3><p>Off-route quest? Look it up by name or ID and get generated steps for it. <code>/og back</code> returns you.</p></div>
-      <div class="card"><span class="ico">⚡</span><h3>Speedrun route</h3><p>Low-value quests and open-world elites dropped, auto accept/turn-in, plus abandon and item-cleanup advice.</p></div>
-      <div class="card"><span class="ico">🗺️</span><h3>Zone brackets</h3><p>The route is level-ordered into zone brackets and rolls forward bracket by bracket. Jump anywhere with <code>/og bracket</code>.</p></div>
-      <div class="card"><span class="ico">💾</span><h3>Progress per character</h3><p>Quit and come back exactly where you left off. <code>/og reset</code> starts over.</p></div>
+    <span class="kicker rv">What it does</span>
+    <h2 class="rv">Everything the route does.</h2>
+    <p class="lede rv">No TomTom required, no spreadsheet to follow. The addon generates the path, draws the arrow, and moves with your quest log.</p>
+
+    <div class="feat-grid">
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.5l5.5 13L10 12.8 4.5 15.5 10 2.5z" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="17" r="1.2" fill="#f0b844"/></svg></div>
+        <h3><span class="qmark">!</span>Native waypoint arrow</h3>
+        <p>A clean arrow and map pin out of the box, with coords on the step. TomTom is optional — pick it only if you prefer its arrow.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2v9" stroke="#f0b844" stroke-width="1.6" stroke-linecap="round"/><path d="M6.5 11h7l-1.4 7h-4.2L6.5 11z" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round"/><ellipse cx="10" cy="4.5" rx="2.6" ry="2.6" stroke="#f0b844" stroke-width="1.6"/></svg></div>
+        <h3><span class="qmark">!</span>World marker beam</h3>
+        <p>A column of light standing on the current objective, with a floating head, ground ring and off-screen rim arrow.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="2.5" width="14" height="15" rx="2" stroke="#f0b844" stroke-width="1.6"/><path d="M6.5 7h7M6.5 10.5h7M6.5 14h4" stroke="#f0b844" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3><span class="qmark">!</span>Auto accept &amp; turn-in</h3>
+        <p>Opt-in and strict: it only touches the step's own quest. Picks the smartest reward for your class and spec.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 7h12l-1 10.5H5L4 7z" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round"/><path d="M7 7V5a3 3 0 016 0v2" stroke="#f0b844" stroke-width="1.6"/></svg></div>
+        <h3><span class="qmark">!</span>Bag &amp; bank advisor</h3>
+        <p>Tracks the quest items you need and tells you what is safe to sell or deposit. No more bank trips of doom.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.8c3 3.4 5 6 5 8.6a5 5 0 01-10 0c0-2.6 2-5.2 5-8.6z" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 17.5v-4" stroke="#f0b844" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3><span class="qmark">!</span>Hearthstone hints</h3>
+        <p>Flight paths, zeppelins, boats and hearthstone steps are built into the route, including cross-zone turn-ins.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2.5" y="8" width="3.4" height="9" rx="1" stroke="#f0b844" stroke-width="1.5"/><rect x="8.3" y="4.5" width="3.4" height="12.5" rx="1" stroke="#f0b844" stroke-width="1.5"/><rect x="14.1" y="10.5" width="3.4" height="6.5" rx="1" stroke="#f0b844" stroke-width="1.5"/></svg></div>
+        <h3><span class="qmark">!</span>Pacing gauge</h3>
+        <p>An always-on XP bar shows the level the route expects here and where the next grind block is. Never fall behind.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2.5c3.6 0 6.5 2.7 6.5 6.2 0 2.2-1.1 3.9-2.6 5v2.3a1.5 1.5 0 01-1.5 1.5h-4.8a1.5 1.5 0 01-1.5-1.5v-2.3c-1.5-1.1-2.6-2.8-2.6-5 0-3.5 2.9-6.2 6.5-6.2z" stroke="#f0b844" stroke-width="1.6"/><circle cx="7.6" cy="8.8" r="1.3" fill="#f0b844"/><circle cx="12.4" cy="8.8" r="1.3" fill="#f0b844"/></svg></div>
+        <h3><span class="qmark">!</span>Hardcore mode</h3>
+        <p>A separate safer route that skips dungeons, elites and dense caves, and paces you to stay above quest level.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="#f0b844" stroke-width="1.6"/><circle cx="10" cy="10" r="2.4" stroke="#f0b844" stroke-width="1.5"/><path d="M10 1.2v3M10 15.8v3M1.2 10h3M15.8 10h3" stroke="#f0b844" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+        <h3><span class="qmark">!</span>Target button</h3>
+        <p>One click or key bind targets the current objective's mob or quest giver, honouring your live quest log.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="8.6" cy="8.6" r="5.6" stroke="#f0b844" stroke-width="1.6"/><path d="M12.8 12.8L17.5 17.5" stroke="#f0b844" stroke-width="1.8" stroke-linecap="round"/></svg></div>
+        <h3><span class="qmark">?</span>Quest search</h3>
+        <p>Off-route quest? Look it up by name or ID and get generated steps for it. <code>/og back</code> returns you.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M11 2L4.5 11.5h4L9 18l6.5-9.5h-4L11 2z" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round"/></svg></div>
+        <h3><span class="qmark">!</span>Speedrun route</h3>
+        <p>Low-value quests and open-world elites dropped, auto accept/turn-in, plus abandon and item-cleanup advice.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M2.5 6.5L10 3l7.5 3.5L10 10 2.5 6.5z" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round"/><path d="M2.5 13.5L10 17l7.5-3.5" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round"/><path d="M2.5 10L10 13.5 17.5 10" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round" opacity=".55"/></svg></div>
+        <h3><span class="qmark">!</span>Zone brackets</h3>
+        <p>The route is level-ordered into zone brackets and rolls forward bracket by bracket. Jump anywhere with <code>/og bracket</code>.</p>
+      </div>
+      <div class="feat rv">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 3.5h9l3 3v10a1 1 0 01-1 1H4a1 1 0 01-1-1v-12a1 1 0 011-1z" stroke="#f0b844" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.5 3.5v4h6v-4" stroke="#f0b844" stroke-width="1.5"/><rect x="6.5" y="11" width="7" height="4.5" rx=".8" stroke="#f0b844" stroke-width="1.5"/></svg></div>
+        <h3><span class="qmark">!</span>Progress per character</h3>
+        <p>Quit and come back exactly where you left off. <code>/og reset</code> starts over.</p>
+      </div>
     </div>
   </div>
 </section>
 
+<div class="route-band" aria-hidden="true"></div>
+
+<section id="pacing">
+  <div class="wrap">
+    <div class="sec-head-center">
+      <span class="kicker rv">Never fall behind</span>
+      <h2 class="rv">The road tells you the pace.</h2>
+      <p class="lede rv">An always-on XP bar sits under every step: where you are in the level, what the turn-in is worth, and where the next grind block waits.</p>
+    </div>
+
+    <div class="pace-grid">
+      <div class="pace-card rv">
+        <h3>The pacing bar, up close</h3>
+        <div class="bigbar" id="bigBar" aria-hidden="true">
+          <div class="seg seg-you" id="segYou"></div>
+          <div class="seg seg-quest" id="segQuest"></div>
+          <div class="seg seg-farm" id="segFarm"></div>
+        </div>
+        <div class="bigbar-labels"><span>Lv 30</span><span id="bigPct">62%</span><span>Lv 31</span></div>
+        <div class="legend">
+          <div><span class="dot" style="background:var(--p-xp)"></span><span><b>Purple</b> — your progress through the current level.</span></div>
+          <div><span class="dot" style="background:var(--p-accept)"></span><span><b>Blue</b> — the pending quest XP the shown step pays on turn-in.</span></div>
+          <div><span class="dot" style="background:var(--p-farm)"></span><span><b>Red</b> — farm protection: XP earned toward the grind target, never a trap.</span></div>
+        </div>
+      </div>
+      <div class="pace-copy rv">
+        <p><b>Expected level vs. yours.</b> The panel says where the route expects you (say, Lv 30–34 in Desolace) and names the next grind block, so a detour never becomes a surprise.</p>
+        <p><b>Pickups you passed come back.</b> Walk past an accept without taking it and the guide brings the pickup back once you can actually take the quest — no silently dropped chains.</p>
+        <p><b>Objectives on the way.</b> Kill and loot objectives are done when the route already passes near them — roughly 2–3% less walking on every route. Same quests, same XP, same flights.</p>
+        <div class="hc-note">
+          <svg class="skull" width="16" height="16" viewBox="0 0 20 20" fill="none" style="vertical-align:-3px" aria-hidden="true"><path d="M10 2.5c3.6 0 6.5 2.7 6.5 6.2 0 2.2-1.1 3.9-2.6 5v2.3a1.5 1.5 0 01-1.5 1.5h-4.8a1.5 1.5 0 01-1.5-1.5v-2.3c-1.5-1.1-2.6-2.8-2.6-5 0-3.5 2.9-6.2 6.5-6.2z" stroke="#e5484d" stroke-width="1.6"/><circle cx="7.6" cy="8.8" r="1.3" fill="#e5484d"/><circle cx="12.4" cy="8.8" r="1.3" fill="#e5484d"/></svg>
+          <b>Hardcore-safe by design.</b> Named elite and group kill quests are deliberately left out of the HC route, with grind steps only where needed to stay above quest level. Die in hardcore territory and the arrow redirects to your corpse, then back to the road.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="route-band" aria-hidden="true"></div>
+
 <section id="commands">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>One command to run them all</h2>
-      <p>Everything hangs off <code>/og</code>. Run it bare to print the full list.</p>
+    <div class="sec-head-center">
+      <span class="kicker rv">Commands</span>
+      <h2 class="rv">One command to run them all.</h2>
+      <p class="lede rv">Everything hangs off <code style="color:var(--gold)">/og</code>. Run it bare to print the full list.</p>
     </div>
-    <div class="cmds">
+    <div class="cmds rv">
       <div class="cmd-row"><code>/og</code><span>toggle the addon panel</span></div>
       <div class="cmd-row"><code>/og next | prev | skip</code><span>step control — <code>/og unskip</code> undoes the last skip</span></div>
       <div class="cmd-row"><code>/og level [n]</code><span>jump to your level, or to level n</span></div>
@@ -183,45 +525,52 @@ footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-b
       <div class="cmd-row"><code>/og current</code><span>jump to whatever your quest log says is next</span></div>
       <div class="cmd-row"><code>/og auto on|off</code><span>re-sync to your quest log</span></div>
       <div class="cmd-row"><code>/og autoquest on|off</code><span>auto accept &amp; turn-in for the shown step</span></div>
-      <div class="cmd-row"><code>/og search &lt;name|id&gt;</code><span>steps for an off-route quest</span></div>
-      <div class="cmd-row"><code>/og recommend</code><span>best zone for your level (panel <b>Lv</b> button)</span></div>
-      <div class="cmd-row"><code>/og speed on|off</code><span>speedrun route (panel <b>bunny</b> button)</span></div>
+      <div class="cmd-row"><code>/og search &lt;name|id&gt;</code><span>steps for an off-route quest — <code>/og back</code> returns</span></div>
+      <div class="cmd-row"><code>/og recommend</code><span>best zone for your level (panel <b>Best</b> button)</span></div>
+      <div class="cmd-row"><code>/og speed on|off</code><span>speedrun route (panel <b>bunny</b> button) — <code>/og cleanup</code> for item advice</span></div>
       <div class="cmd-row"><code>/og grey on|off</code><span>walk past grey quests you out-levelled</span></div>
+      <div class="cmd-row"><code>/og greenonly on|off</code><span>only do yellow/green quests — grind less</span></div>
+      <div class="cmd-row"><code>/og hidedone on|off</code><span>skip steps whose quest is already handed in</span></div>
       <div class="cmd-row"><code>/og hc on|off</code><span>hardcore mode</span></div>
       <div class="cmd-row"><code>/og target | arrow | beam</code><span>the target button, arrow and beam</span></div>
+      <div class="cmd-row"><code>/og panel | lock | unlock</code><span>show, lock or unlock the panel</span></div>
+      <div class="cmd-row"><code>/og reset</code><span>start the route over from step 1</span></div>
       <div class="cmd-row"><code>/og status</code><span>version and current step</span></div>
     </div>
   </div>
 </section>
 
+<div class="route-band" aria-hidden="true"></div>
+
 <section id="install">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Install in three steps</h2>
-      <p>The addon is five folders. They must all sit directly under <code>Interface/AddOns/</code> — never nested inside one another.</p>
+    <div class="sec-head-center">
+      <span class="kicker rv">Install</span>
+      <h2 class="rv">Three steps and you're on the road.</h2>
+      <p class="lede rv">The addon is six folders. They must all sit directly under <code style="color:var(--gold)">Interface/AddOns/</code> — never nested inside one another.</p>
     </div>
     <div class="steps">
-      <div class="step">
+      <div class="step rv">
         <div>
           <h3>Download the release</h3>
-          <p>Grab the latest build from the CurseForge project page.</p>
+          <p>Grab the latest build from the <a href="https://www.curseforge.com/wow/addons/zoroslogpose/files" target="_blank" rel="noopener">CurseForge files page</a>.</p>
         </div>
       </div>
-      <div class="step">
+      <div class="step rv">
         <div>
           <h3>Unzip into Interface/AddOns/</h3>
           <pre class="tree">Interface/AddOns/
-├── <b>ZorosLogPose/</b>               ← the addon itself
-├── <b>ZorosLogPose_Horde/</b>         ← Horde route data
-├── <b>ZorosLogPose_Alliance/</b>      ← Alliance route data
-├── <b>ZorosLogPose_HC/</b>            ← hardcore routes
-├── <b>ZorosLogPose_Speed/</b>         ← speedrun route
-└── <b>ZorosLogPose_QuestIndex/</b>    ← quest-search index</pre>
+├── <b>ZorosLogPose/</b>               <i>← the addon itself</i>
+├── <b>ZorosLogPose_Horde/</b>         <i>← Horde route data (loaded on demand)</i>
+├── <b>ZorosLogPose_Alliance/</b>      <i>← Alliance route data (loaded on demand)</i>
+├── <b>ZorosLogPose_HC/</b>            <i>← hardcore routes (loaded when HC is on)</i>
+├── <b>ZorosLogPose_Speed/</b>         <i>← speedrun route</i>
+└── <b>ZorosLogPose_QuestIndex/</b>    <i>← quest-search index (loaded on first search)</i></pre>
         </div>
       </div>
-      <div class="step">
+      <div class="step rv">
         <div>
-          <h3>Restart the client, type /og</h3>
+          <h3>Restart the client, type <code>/og</code></h3>
           <p>First install needs a full client restart — <code>/reload</code> does not rescan AddOns. Updates only need <code>/reload</code>. Then <code>/og</code> shows the panel and the arrow takes you from step one.</p>
         </div>
       </div>
@@ -229,22 +578,29 @@ footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-b
   </div>
 </section>
 
+<div class="route-band" aria-hidden="true"></div>
+
 <section id="changelog">
   <div class="wrap">
-    <div class="sec-head">
-      <h2>Recent releases</h2>
-      <p>Every change is logged. The route is generated, not hand-written, so fixes ship fast.</p>
+    <div class="sec-head-center">
+      <span class="kicker rv">Changelog</span>
+      <h2 class="rv">Recent releases.</h2>
+      <p class="lede rv">Every change is logged. The route is generated, not hand-written, and field reports drive the fixes — they ship fast.</p>
     </div>
     <div class="log">
-      <div class="log-item">
+      <div class="log-item rv">
+        <h3>0.76.8 — catch-up pickups wait for their chain</h3>
+        <p>A quest you walked past only comes back <b>once you can actually take it</b>. The "You passed this pickup" reminder no longer offers a quest whose earlier chain quests are still undone.</p>
+      </div>
+      <div class="log-item rv">
         <h3>0.76.7 — objectives on the way</h3>
-        <p>Kill and loot objectives are done on the way when the route already passes near them — about 13–19 objectives per route moved, roughly 2–3% less walking. Same quests, same XP, same flights.</p>
+        <p>Kill and loot objectives are done on the way when the route already passes near them — about <b>13–19 objectives per route</b> moved, roughly <b>2–3% less walking</b>. Same quests, same XP, same flights.</p>
       </div>
-      <div class="log-item">
+      <div class="log-item rv">
         <h3>0.76.6 — QuestieDB 1.1.8, three new dungeon runs</h3>
-        <p>Quest data updated to QuestieDB 1.1.8. More real quest XP, plus new dungeon runs: Blackmaw Hold and Alcaz Prison on both factions.</p>
+        <p>Quest data updated to QuestieDB 1.1.8 — more real quest XP. New dungeon runs: <b>Blackmaw Hold</b> and <b>Alcaz Prison</b> on both factions, <b>Krol'dok Stronghold</b> on Alliance.</p>
       </div>
-      <div class="log-item">
+      <div class="log-item rv">
         <h3>Hardcore-safe by design</h3>
         <p>Named elite and group kill quests are deliberately left out of the HC route, with grind steps only where needed to stay on pace.</p>
       </div>
@@ -254,10 +610,14 @@ footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-b
 
 <section>
   <div class="wrap">
-    <div class="free">
+    <div class="free rv">
       <h2>Completely free. That's the whole point.</h2>
       <p>No paywall. No premium tier. No subscription. No "unlock the rest of the guide" wall. Every step from 1 to 60, both factions, every race and class — included the moment you install.</p>
-      <p>If anyone ever tells you there's a paid version, they're thinking of a different addon.</p>
+      <p>If anyone ever tells you there's a paid version, <b>they're thinking of a different addon.</b></p>
+      <div class="hero-ctas" style="justify-content:center;margin-top:26px;margin-bottom:0">
+        <a class="btn btn-gold" href="https://www.curseforge.com/wow/addons/zoroslogpose" target="_blank" rel="noopener">Get it on CurseForge</a>
+        <a class="btn btn-ghost" href="#install">How to install</a>
+      </div>
     </div>
   </div>
 </section>
@@ -269,9 +629,62 @@ footer .row{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-b
       <a href="https://www.curseforge.com/wow/addons/zoroslogpose/files">Files</a>
       <a href="https://github.com/Questie/Questie">QuestieDB (data)</a>
     </div>
-    <p>ZorosLogPose — route data derived from QuestieDB. Bundles LibStub, LibDataBroker-1.1 and LibDBIcon-1.0, each under its own licence.</p>
+    <p><b style="color:var(--text)">ZorosLogPose</b> — an addon by <b style="color:var(--text)">Luffy</b> for World of Warcraft: Forever. Route data derived from QuestieDB, used under its own licence.</p>
+    <p>Bundles LibStub, LibDataBroker-1.1 and LibDBIcon-1.0, each under its own licence. Not affiliated with Blizzard Entertainment.</p>
   </div>
 </footer>
+
+<script>
+(() => {
+const RM = matchMedia("(prefers-reduced-motion: reduce)");
+
+// scroll reveal
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+}), { threshold:.12 });
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// ---- hero panel: the real first steps of the Horde route ----
+const STEPS = [
+  { zone:"Durotar", range:"1–10", of:"2 of 61", title:"Cutting Teeth", verb:"Kill", vcls:"", obj:"10 Mottled Boars", cnt:"3/10", safe:"safe", coords:"[45, 70]", pct:"3%", fill:30, pend:7, pendLabel:"+170 XP on turn-in", pace:"Route expects Lv 1–13 · you are Lv 1 · next grind at 4" },
+  { zone:"Durotar", range:"1–10", of:"3 of 61", title:"Wayward Weapons", verb:"Get", vcls:"", obj:"6 Abandoned Training Weapons", cnt:"2/6", safe:"safe", coords:"[41, 63]", pct:"4%", fill:36, pend:7, pendLabel:"+170 XP on turn-in", pace:"Route expects Lv 1–13 · you are Lv 1 · next grind at 4" },
+  { zone:"Durotar", range:"1–10", of:"4 of 61", title:"Sarkoth", verb:"Accept", vcls:"accept", obj:"Sarkoth from Hana'zua", cnt:"", safe:"safe", coords:"[41, 63]", pct:"5%", fill:42, pend:0, pendLabel:"", pace:"Route expects Lv 1–13 · you are Lv 2 · next grind at 4" },
+];
+let i = 0;
+const $ = id => document.getElementById(id);
+function render(k, animate) {
+  const s = STEPS[k];
+  $("zpZone").textContent = s.zone; $("zpRange").textContent = s.range;
+  $("zpOf").textContent = s.of; $("zpTitle").textContent = s.title;
+  const v = $("zpVerb"); v.textContent = s.verb; v.className = "zp-verb" + (s.vcls ? " " + s.vcls : "");
+  $("zpObj").textContent = s.obj; $("zpCnt").textContent = s.cnt ? "  " + s.cnt : "";
+  $("zpSafe").textContent = s.safe; $("zpZone2").textContent = s.zone; $("zpCoords").textContent = s.coords;
+  $("zpPct").textContent = s.pct;
+  $("zpPace").textContent = s.pace;
+  $("zpPendLabel").textContent = s.pendLabel;
+  const f = $("zpFill"), p = $("zpPend");
+  if (animate && !RM.matches) { f.style.width = "0%"; p.style.width = "0%"; requestAnimationFrame(() => requestAnimationFrame(() => { f.style.width = s.fill + "%"; p.style.width = s.pend + "%"; })); }
+  else { f.style.width = s.fill + "%"; p.style.width = s.pend + "%"; }
+  $("zpHint").textContent = k === 0 ? "This is the real panel layout. Press Next." : (k === STEPS.length - 1 ? "Real steps, real data — the route keeps going to 60." : "Step " + (k + 1) + " of " + STEPS.length + " on the demo route.");
+}
+$("zpNext").addEventListener("click", () => { i = (i + 1) % STEPS.length; render(i, true); });
+$("zpPrev").addEventListener("click", () => { i = (i - 1 + STEPS.length) % STEPS.length; render(i, true); });
+render(0, false);
+// fill the hero bar once visible
+const heroPanel = document.querySelector(".hero-panel");
+const io2 = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { render(0, true); io2.disconnect(); } }), { threshold:.3 });
+io2.observe(heroPanel);
+
+// ---- pacing big bar ----
+const io3 = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) {
+    $("segYou").style.width = "58%"; $("segQuest").style.width = "9%"; $("segFarm").style.width = "4%";
+    io3.disconnect();
+  }
+}), { threshold:.4 });
+io3.observe($("bigBar"));
+})();
+</script>
 
 </body>
 </html>
